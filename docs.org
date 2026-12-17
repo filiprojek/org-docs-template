@@ -1,0 +1,70 @@
+#+TITLE: Example Lab Runbook
+#+AUTHOR: Your Name
+#+OPTIONS: ^:nil H:6 toc:3
+# Date is injected from file mtime via Pandoc's -M date=... flag.
+# Add #+DATE: YYYY-MM-DD here if you also export directly from Emacs.
+
+* Things to do [0/2]
+** TODO Update static paths in host vars
+- Replace hardcoded home paths with relative variables in =group_vars/all.yml=.
+** TODO Roll out config across nodes [2/4]
+*** DONE node-a
+*** DONE node-b
+*** TODO node-c
+*** TODO node-d
+
+* Environment Overview
+** Hosts and addresses
+| Node   | IP Address   | Role     | Notes                    |
+|--------+--------------+----------+--------------------------|
+| node-a | 10.10.0.10   | primary  | Deployment controller    |
+| node-b | 10.10.0.11   | replica  |                          |
+| node-c | 10.10.0.12   | worker   | Pending rollout[fn:1]    |
+| node-d | 10.10.0.13   | worker   | Pending rollout[fn:1]    |
+
+** Known issues and pending notes
+*** Service fails after reboot
+**** TODO Write more information about this topic
+
+#+begin_note
+*Note:* Keep troubleshooting steps tied to the affected host so future readers know where to run each command.
+#+end_note
+
+* Deployment Procedure
+** 1. Sync repository packages
+#+begin_warning
+*WARNING:* Running =deploy_tool --sync-all= overwrites local configuration files under =/etc/app/=. Back up custom overrides first.
+#+end_warning
+
+#+begin_src sh
+# Uncomment only after backing up /etc/app/:
+# deploy_tool --sync-all
+deploy_tool --check --config /etc/app/app_config_prod.yaml
+#+end_src
+
+** 2. Edit config file (=app_config_prod.yaml=)
+Review the variables below before applying changes.
+
+- =group_vars/all.yml= :: Applies to every host in the inventory.
+- =group_vars/<group>.yml= :: Overrides =all.yml= for hosts in that group.
+- =host_vars/<host>.yml= :: Overrides group variables for a single host.
+
+#+begin_tip
+*Tip:* Run with =--check --diff= first to preview changes without touching target hosts.
+#+end_tip
+
+#+begin_quote
+Underscores inside =app_config_prod.yaml= stay intact because =#+OPTIONS: ^:nil= disables automatic subscript parsing.
+#+end_quote
+
+#+begin_src sh
+ansible-playbook playbooks/site.yaml -i inventories/lab/ --limit node-c,node-d --check --diff
+#+end_src
+
+-----
+
+* Reference Links
+- [[https://orgmode.org/manual/][Org Mode Manual]]
+- [[https://pandoc.org/MANUAL.html][Pandoc User's Guide]]
+
+[fn:1] Worker nodes remain on the previous config until maintenance window approval.

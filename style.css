@@ -1,0 +1,338 @@
+body {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  color: #1f2328;
+  background: #ffffff;
+}
+
+/* Override Org's built-in #content width cap */
+#content {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Shared heading baseline */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.25;
+  margin-bottom: 0.45rem;
+}
+
+h1 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-top: 2.2rem;
+}
+
+h1.title {
+  text-align: left;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 0;
+  border-bottom: 2px solid #d0d7de;
+  padding-bottom: 0.4rem;
+}
+
+/* Header block: title + compact inline metadata (Pandoc) */
+#title-block-header {
+  border-bottom: 2px solid #d0d7de;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+#title-block-header h1.title {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0.35rem;
+}
+
+#title-block-header .author,
+#title-block-header .date {
+  display: inline-block;
+  margin: 0;
+  font-size: 0.9rem;
+  color: #57606a;
+}
+
+#title-block-header .author + .date::before {
+  content: "·";
+  margin: 0 0.5rem;
+  color: #8c959f;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  border-bottom: 1px solid #d0d7de;
+  padding-bottom: 0.3rem;
+}
+
+h3 {
+  font-size: 1.12rem;
+  font-weight: 600;
+  margin-top: 1.4rem;
+}
+
+h4 {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-top: 0.9rem;
+  color: #32383f;
+}
+
+h5 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-top: 0.75rem;
+  color: #57606a;
+}
+
+h6 {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-top: 0.65rem;
+  color: #6e7781;
+}
+
+/* Calm TODO / DONE subheadings down to regular text weight */
+:is(h3, h4, h5, h6):has(.todo, .done) {
+  font-weight: 400;
+  font-size: 1rem;
+  margin-top: 0.45rem;
+  margin-bottom: 0.35rem;
+  color: #1f2328;
+}
+
+a {
+  color: #0969da;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+:not(pre) > code {
+  background: #f0f2f4;
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+pre, pre.src {
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: 1rem;
+  overflow-x: auto;
+  line-height: 1.45;
+  box-shadow: none;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+div.sourceCode {
+  background: transparent;
+  margin: 1rem 0;
+}
+
+/* Callouts and destructive-command warnings */
+blockquote {
+  margin: 1rem 0;
+  padding: 0.5rem 1rem;
+  border-left: 4px solid #d0d7de;
+  background: #f6f8fa;
+  color: #57606a;
+}
+
+blockquote > :first-child { margin-top: 0; }
+blockquote > :last-child  { margin-bottom: 0; }
+
+/* For #+begin_warning, #+begin_note, and #+begin_tip blocks */
+div.warning, div.note, div.tip {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #d1242f;
+  background: #ffebe9;
+  border-radius: 0 6px 6px 0;
+}
+
+div.note {
+  border-left-color: #0969da;
+  background: #ddf4ff;
+}
+
+div.tip {
+  border-left-color: #1a7f37;
+  background: #dafbe1;
+}
+
+:is(div.warning, div.note, div.tip) > :first-child { margin-top: 0; }
+:is(div.warning, div.note, div.tip) > :last-child  { margin-bottom: 0; }
+
+/* TODO / DONE badges and Org tags */
+.todo, .done {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75em;
+  font-weight: 600;
+  padding: 0.1em 0.45em;
+  border-radius: 4px;
+  vertical-align: 0.1em;
+}
+
+.todo {
+  color: #9a6700;
+  background: #fff8c5;
+  border: 1px solid #d4a72c;
+}
+
+.done {
+  color: #1a7f37;
+  background: #dafbe1;
+  border: 1px solid #4ac26b;
+}
+
+.tag {
+  font-size: 0.75em;
+  font-weight: 400;
+  margin-left: 0.4rem;
+}
+
+.tag span {
+  background: #f0f2f4;
+  color: #57606a;
+  padding: 0.1em 0.45em;
+  border-radius: 999px;
+}
+
+/* Org definition lists (e.g., group_vars/all.yml :: ...) */
+dt {
+  font-weight: 600;
+  margin-top: 0.6rem;
+}
+
+dd {
+  margin: 0.15rem 0 0.5rem 1.5rem;
+}
+
+#table-of-contents, #TOC {
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: 0.75rem 1.25rem;
+  margin: 1.5rem 0;
+}
+
+#table-of-contents h2 {
+  margin-top: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+  font-size: 1.1rem;
+}
+
+#table-of-contents ul, #TOC ul {
+  margin: 0.25rem 0;
+  padding-left: 1.25rem;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+th, td {
+  border: 1px solid #d0d7de;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+th {
+  background: #f6f8fa;
+}
+
+td code {
+  font-size: 0.85em;
+}
+
+/* Screenshots, diagrams, and captions */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+figure {
+  margin: 1.25rem 0;
+}
+
+figcaption {
+  font-size: 0.85rem;
+  color: #57606a;
+  margin-top: 0.35rem;
+}
+
+/* Org horizontal rules (-----) */
+hr {
+  border: none;
+  border-top: 1px solid #d0d7de;
+  margin: 2rem 0;
+}
+
+/* Footnotes and Emacs ox-html footer */
+.footnotes {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #d0d7de;
+  font-size: 0.9rem;
+  color: #57606a;
+}
+
+#postamble {
+  margin-top: 2.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #d0d7de;
+  font-size: 0.85rem;
+  color: #57606a;
+}
+
+@media print {
+  body {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    font-size: 10.5pt;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    break-after: avoid;
+  }
+
+  pre, pre.src {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    break-inside: avoid;
+  }
+
+  table, blockquote, div.warning, div.note, div.tip, figure {
+    break-inside: avoid;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

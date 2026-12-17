@@ -2,6 +2,10 @@
 
 Reusable stylesheet and starter template for exporting technical `.org` runbooks to clean, standalone HTML with Pandoc.
 
+## Preview
+
+![Rendered example runbook](assets/preview.png)
+
 ## Build
 
 ```sh
